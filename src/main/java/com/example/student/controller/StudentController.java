@@ -17,7 +17,7 @@ public class StudentController {
 
     @PostMapping("/students")
     public ResponseEntity<CommonDto<StudentDto>>
-    insert(@RequestBody StudentDto studentDto) {
+    insert(@RequestBody StudentDto studentDto){
 
         CommonDto<StudentDto> studentDtoCommonDto =
                 studentService.insert(studentDto);
@@ -25,6 +25,19 @@ public class StudentController {
         return new ResponseEntity<>(
                 studentDtoCommonDto,
                 HttpStatus.CREATED
+        );
+    }
+
+    @GetMapping("/students")
+    public ResponseEntity<CommonDto<StudentDto>>
+    getAllStudents(){
+
+        CommonDto<StudentDto> response =
+                studentService.getAllStudents();
+
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.OK
         );
     }
 }

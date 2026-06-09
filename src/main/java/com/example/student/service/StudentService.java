@@ -7,4 +7,6 @@ public interface StudentService {
 
     CommonDto<StudentDto> insert(StudentDto studentDto);
 
+    CommonDto<StudentDto> getAllStudents();
+
 }
