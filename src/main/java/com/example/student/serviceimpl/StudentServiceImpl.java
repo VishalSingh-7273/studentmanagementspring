@@ -5,12 +5,10 @@ import com.example.student.dto.StudentDto;
 import com.example.student.entity.StudentEntity;
 import com.example.student.repository.StudentRepository;
 import com.example.student.service.StudentService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -21,55 +19,77 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public CommonDto<StudentDto> insert(StudentDto studentDto) {
 
-        StudentEntity studentEntity = new StudentEntity();
-
-        studentEntity.setStudentName(studentDto.getStudentName());
-        studentEntity.setStudentEmail(studentDto.getStudentEmail());
-        studentEntity.setStudentCourse(studentDto.getStudentCourse());
-        studentEntity.setStudentCity(studentDto.getStudentCity());
-
-        studentRepository.save(studentEntity);
-
-        CommonDto<StudentDto> response =
+        CommonDto<StudentDto> studentDtoCommonDto =
                 new CommonDto<>();
 
-        response.setData(studentDto);
-        response.setMessage("Student inserted successfully");
-        response.setStatus("SUCCESS");
-        response.setStatusCode("201");
+        try {
 
-        return response;
+            StudentEntity student =
+                    new StudentEntity();
+
+            student.setStudentName(studentDto.getStudentName());
+            student.setStudentEmail(studentDto.getStudentEmail());
+            student.setStudentCourse(studentDto.getStudentCourse());
+            student.setStudentCity(studentDto.getStudentCity());
+
+            studentRepository.save(student);
+
+            studentDtoCommonDto.setMessage(
+                    "Data inserted successfully");
+
+        } catch (Exception e) {
+
+            studentDtoCommonDto.setMessage(
+                    e.toString());
+
+            studentDtoCommonDto.setStatus(
+                    "Failed");
+        }
+
+        return studentDtoCommonDto;
     }
 
     @Override
-    public CommonDto<StudentDto> getAllStudents() {
+    public CommonDto<StudentDto> getStudentById(Long id) {
 
-        List<StudentEntity> studentEntities =
-                studentRepository.findAll();
-
-        List<StudentDto> studentDtos =
-                new ArrayList<>();
-
-        for (StudentEntity entity : studentEntities) {
-
-            StudentDto dto = new StudentDto();
-
-            dto.setStudentName(entity.getStudentName());
-            dto.setStudentEmail(entity.getStudentEmail());
-            dto.setStudentCourse(entity.getStudentCourse());
-            dto.setStudentCity(entity.getStudentCity());
-
-            studentDtos.add(dto);
-        }
-
-        CommonDto<StudentDto> response =
+        CommonDto<StudentDto> studentDtoCommonDto =
                 new CommonDto<>();
 
-        response.setDataList(studentDtos);
-        response.setMessage("Students fetched successfully");
-        response.setStatus("SUCCESS");
-        response.setStatusCode("200");
+        try {
 
-        return response;
+            Optional<StudentEntity> optional =
+                    studentRepository.findById(id);
+
+            StudentEntity entity =
+                    optional.get();
+
+            StudentDto studentDto =
+                    new StudentDto();
+
+            studentDto.setStudentName(
+                    entity.getStudentName());
+
+            studentDto.setStudentEmail(
+                    entity.getStudentEmail());
+
+            studentDto.setStudentCourse(
+                    entity.getStudentCourse());
+
+            studentDto.setStudentCity(
+                    entity.getStudentCity());
+
+            studentDtoCommonDto.setData(
+                    studentDto);
+
+            studentDtoCommonDto.setMessage(
+                    "Student data fetched successfully");
+
+        } catch (Exception e) {
+
+            studentDtoCommonDto.setMessage(
+                    e.toString());
+        }
+
+        return studentDtoCommonDto;
     }
 }
