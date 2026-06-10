@@ -8,4 +8,8 @@ public interface StudentService {
     CommonDto<StudentDto> insert(StudentDto studentDto);
 
     CommonDto<StudentDto> getStudentById(Long id);
+
+    CommonDto<StudentDto> getStudentByName(String name);
+
+    CommonDto<StudentDto> getStudents();
 }

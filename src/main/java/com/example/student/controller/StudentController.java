@@ -15,26 +15,34 @@ public class StudentController {
     StudentService studentService;
 
     @PostMapping("/student")
-    public ResponseEntity<CommonDto<StudentDto>> insert(
-            @RequestBody StudentDto studentDto){
+    public ResponseEntity<CommonDto<StudentDto>> insert(@RequestBody StudentDto studentDto) {
 
-        CommonDto<StudentDto> studentDtoCommonDto =
-                studentService.insert(studentDto);
+        CommonDto<StudentDto> studentDtoCommonDto = studentService.insert(studentDto);
 
-        return new ResponseEntity<>(
-                studentDtoCommonDto,
-                HttpStatus.CREATED);
+        return new ResponseEntity<>(studentDtoCommonDto, HttpStatus.CREATED);
     }
 
     @GetMapping("/student/{id}")
-    public ResponseEntity<CommonDto<StudentDto>> getStudentById(
-            @PathVariable Long id){
+    public ResponseEntity<CommonDto<StudentDto>> getStudentById(@PathVariable Long id) {
 
-        CommonDto<StudentDto> studentDtoCommonDto =
-                studentService.getStudentById(id);
+        CommonDto<StudentDto> studentDtoCommonDto = studentService.getStudentById(id);
 
-        return new ResponseEntity<>(
-                studentDtoCommonDto,
-                HttpStatus.OK);
+        return new ResponseEntity<>(studentDtoCommonDto, HttpStatus.OK);
+    }
+
+    @GetMapping("/student")
+    public ResponseEntity<CommonDto<StudentDto>> getStudentByName(@RequestParam String name) {
+
+        CommonDto<StudentDto> studentDtoCommonDto = studentService.getStudentByName(name);
+
+        return new ResponseEntity<>(studentDtoCommonDto, HttpStatus.OK);
+    }
+
+    @GetMapping("/students")
+    public ResponseEntity<CommonDto<StudentDto>> getStudents() {
+
+        CommonDto<StudentDto> studentDtoCommonDto = studentService.getStudents();
+
+        return new ResponseEntity<>(studentDtoCommonDto, HttpStatus.OK);
     }
 }
