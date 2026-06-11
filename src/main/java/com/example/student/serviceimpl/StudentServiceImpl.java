@@ -60,11 +60,8 @@ public class StudentServiceImpl implements StudentService {
             StudentDto studentDto = new StudentDto();
 
             studentDto.setStudentName(entity.getStudentName());
-
             studentDto.setStudentEmail(entity.getStudentEmail());
-
             studentDto.setStudentCourse(entity.getStudentCourse());
-
             studentDto.setStudentCity(entity.getStudentCity());
 
             studentDtoCommonDto.setData(studentDto);
@@ -93,11 +90,8 @@ public class StudentServiceImpl implements StudentService {
             StudentDto studentDto = new StudentDto();
 
             studentDto.setStudentName(entity.getStudentName());
-
             studentDto.setStudentEmail(entity.getStudentEmail());
-
             studentDto.setStudentCourse(entity.getStudentCourse());
-
             studentDto.setStudentCity(entity.getStudentCity());
 
             studentDtoCommonDto.setData(studentDto);
@@ -119,20 +113,17 @@ public class StudentServiceImpl implements StudentService {
 
         try {
 
-            List<StudentEntity> entities = studentRepository.findAll();
+            List<StudentEntity> studentEntities = studentRepository.findAll();
 
             List<StudentDto> studentDtos = new ArrayList<>();
 
-            for (StudentEntity entity : entities) {
+            for (StudentEntity entity : studentEntities) {
 
                 StudentDto studentDto = new StudentDto();
 
                 studentDto.setStudentName(entity.getStudentName());
-
                 studentDto.setStudentEmail(entity.getStudentEmail());
-
                 studentDto.setStudentCourse(entity.getStudentCourse());
-
                 studentDto.setStudentCity(entity.getStudentCity());
 
                 studentDtos.add(studentDto);
@@ -141,6 +132,56 @@ public class StudentServiceImpl implements StudentService {
             studentDtoCommonDto.setDataList(studentDtos);
 
             studentDtoCommonDto.setMessage("Students fetched successfully");
+
+        } catch (Exception e) {
+
+            studentDtoCommonDto.setMessage(e.toString());
+        }
+
+        return studentDtoCommonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> updateStudentById(Long id, StudentDto studentDto) {
+
+        CommonDto<StudentDto> studentDtoCommonDto = new CommonDto<>();
+
+        try {
+
+            Optional<StudentEntity> optional = studentRepository.findById(id);
+
+            StudentEntity entity = optional.get();
+
+            entity.setStudentName(studentDto.getStudentName());
+            entity.setStudentEmail(studentDto.getStudentEmail());
+            entity.setStudentCourse(studentDto.getStudentCourse());
+            entity.setStudentCity(studentDto.getStudentCity());
+
+            studentRepository.save(entity);
+
+            studentDtoCommonDto.setMessage("Student updated successfully");
+
+        } catch (Exception e) {
+            studentDtoCommonDto.setMessage(e.toString());
+        }
+
+        return studentDtoCommonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> deleteStudentById(Long id) {
+
+        CommonDto<StudentDto> studentDtoCommonDto = new CommonDto<>();
+
+        try {
+
+            Optional<StudentEntity> optional = studentRepository.findById(id);
+
+            StudentEntity entity = optional.get();
+
+            studentRepository.delete(entity);
+
+            studentDtoCommonDto.setMessage("Student deleted successfully");
 
         } catch (Exception e) {
 
